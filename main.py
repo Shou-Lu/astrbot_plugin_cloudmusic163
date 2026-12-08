@@ -32,7 +32,8 @@ from .core import media
 from .core.api_pool import USER_AGENT, ApiError, ApiPool, NeteaseClient, extract_share_url
 from .core.backend import BackendManager
 
-PLUGIN_NAME = "astrbot_cloudmusic163_plugin"
+PLUGIN_NAME = "astrbot_plugin_cloudmusic163"
+LEGACY_PLUGIN_NAME = "astrbot_cloudmusic163_plugin"
 
 # 音质从高到低排列
 QUALITY_LADDER = [
@@ -137,14 +138,23 @@ class Main(Star):
     def _resolve_data_dir(self) -> Path:
         plugin_name = getattr(self, "name", None) or PLUGIN_NAME
         try:
-            return Path(StarTools.get_data_dir(plugin_name))
+            data_dir = Path(StarTools.get_data_dir(plugin_name))
         except Exception:
             try:
                 from astrbot.core.utils.astrbot_path import get_astrbot_data_path
 
-                return Path(get_astrbot_data_path()) / "plugin_data" / plugin_name
+                data_dir = Path(get_astrbot_data_path()) / "plugin_data" / plugin_name
             except Exception:
-                return Path(tempfile.gettempdir()) / plugin_name
+                data_dir = Path(tempfile.gettempdir()) / plugin_name
+        legacy = data_dir.parent / LEGACY_PLUGIN_NAME
+        try:
+            empty = not data_dir.exists() or not any(data_dir.iterdir())
+        except OSError:
+            empty = False
+        if empty and legacy.is_dir() and legacy != data_dir:
+            logger.info(f"CloudMusic163: 复用旧数据目录 {legacy}")
+            return legacy
+        return data_dir
 
     def _save_config(self) -> None:
         try:

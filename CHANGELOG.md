@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与语义化版本。
 
+## [1.0.2] - 2026-12-08
+
+### 变更
+
+- 插件英文名同步为 `astrbot_plugin_cloudmusic163`，仓库地址同步为 <https://github.com/shou-lu/astrbot_plugin_cloudmusic163>
+- 数据目录自动复用旧版 `astrbot_cloudmusic163_plugin`，升级后已部署的后端不丢失
+
 ## [1.0.1] - 2026-11-27
 
 ### 变更

@@ -2,7 +2,7 @@
 
 # 🎧 网易云音乐点歌增强版
 
-**astrbot_cloudmusic163_plugin**
+**astrbot_plugin_cloudmusic163**
 
 把想听的歌，交给一只会叼歌的猫娘喵~
 
@@ -63,7 +63,7 @@
 1. 在插件配置里打开「允许 /163git 自动部署后端」（`auto_deploy_backend`）。
 2. 发送 `/163git`，插件会自动：探测端口 → `git clone`（优先 gh-proxy 加速镜像）→ `npm install` → 启动服务 → 健康检查 → 加入候选源。
 
-> 部署目录：`data/plugin_data/astrbot_cloudmusic163_plugin/music_api_backend`
+> 部署目录：`data/plugin_data/astrbot_plugin_cloudmusic163/music_api_backend`
 > 插件**只执行** `git clone` / `npm install` / `node`，**绝不**执行 `sudo`、**绝不**修改系统源、**绝不**调用 apt/docker。
 
 **方式 B：自行部署**
@@ -92,7 +92,7 @@ api_url: "http://127.0.0.1:3000"
 将本目录放入 AstrBot 的 `data/plugins/`，或通过插件市场 / Git 安装，然后重启或在 WebUI 重载。
 
 ```text
-插件目录：astrbot_cloudmusic163_plugin
+插件目录：astrbot_plugin_cloudmusic163
 显示名称：网易云音乐点歌增强版
 ```
 
@@ -257,7 +257,7 @@ api_url: "http://127.0.0.1:3000"
 ## 📁 项目结构
 
 ```text
-astrbot_cloudmusic163_plugin/
+astrbot_plugin_cloudmusic163/
 ├── main.py                 # 插件主入口：命令处理、会话、投递、自动解析
 ├── metadata.yaml           # 插件元数据
 ├── _conf_schema.json       # WebUI 配置定义
@@ -272,11 +272,11 @@ astrbot_cloudmusic163_plugin/
 
 | 项目 | 内容 |
 |:---:|:---:|
-| 插件名 | `astrbot_cloudmusic163_plugin` |
+| 插件名 | `astrbot_plugin_cloudmusic163` |
 | 显示名 | 网易云音乐点歌增强版 |
 | 作者 | [守禄](https://github.com/shou-lu) |
-| 仓库 | [shou-lu/CloudMusic163-plugin](https://github.com/shou-lu/CloudMusic163-plugin) |
-| 版本 | 1.0.1 |
+| 仓库 | [shou-lu/astrbot_plugin_cloudmusic163](https://github.com/shou-lu/astrbot_plugin_cloudmusic163) |
+| 版本 | 1.0.2 |
 | 许可证 | AGPL-3.0 |
 
 ---
